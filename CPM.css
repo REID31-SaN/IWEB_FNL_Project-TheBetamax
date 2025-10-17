@@ -1,0 +1,267 @@
+:root{
+  --accent: #ff5c2b;
+  --text-light: #ffffff;
+  --text-dark: #222222;
+}
+
+/* HERO SECTION */
+.hero {
+  height: 840px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 1;
+}
+
+.hero-inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 2;
+  margin: 0;
+  padding: 0;
+}
+
+.hero-inner h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 45px;
+  letter-spacing: 6px;
+  margin: 0 0 8px 0;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.hero-inner .scroll {
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-top: 25px;
+  color: rgba(255,255,255,0.85);
+}
+
+.hero-inner .scroll-arrow{
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 12px solid var(--accent);
+  margin: 12px auto 0;
+}
+
+/* ENTRY */
+.entry {
+  width: 100%;
+  padding: 50px 0;
+}
+
+.entry.dark {
+  background: #111;
+  color: var(--text-light);
+}
+
+.entry.light {
+  background: #ececec;
+  color: var(--text-dark);
+}
+
+.entry-inner{
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 40px 20px;
+}
+
+.entry-image{
+  flex: 0 0 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.entry-image img{
+  width: 260px;
+  height: auto;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+  display: block;
+}
+
+.entry-content{
+  flex: 1 1 700px;
+  padding-right: 10px;
+}
+
+.eyebrow{
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 20px;
+  margin: 0 0 14px 0;
+  color: var(--accent);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.eyebrow .muted{
+  color: rgba(255,255,255,0.7);
+  font-weight: 600;
+  font-size: 14px;
+  margin-left: 6px;
+}
+
+.entry-content .description p{
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: inherit;
+}
+
+.specs h4{
+  margin: 20px 0 8px 0;
+  font-size: 15px;
+  color: var(--accent);
+}
+
+.specs ul{
+  margin: 0 0 20px 18px;
+  padding: 0;
+  list-style: disc;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.specs ul li{
+  margin-bottom: 6px;
+}
+
+.entry.light .eyebrow{ 
+  color: var(--accent); 
+}
+
+.entry.light .eyebrow .muted{ 
+  color: #7b7b7b; 
+}
+
+.entry.light .description p{ 
+  color: #222; 
+}
+
+.entry.light .specs ul{ 
+  color: #222; 
+}
+
+.entry + .entry{
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+/* ==========================================================MEDIA QUERIES========================================================== */
+/* TABLET */
+@media (max-width: 1100px){
+  .entry {
+    padding: 30px 0;
+  }
+  
+  .entry-inner{ 
+    flex-direction: column; 
+    gap: 25px; 
+    align-items: center;
+    padding: 25px 15px;
+    text-align: center;
+  }
+
+  .entry-image{ 
+    flex: none;
+  }
+
+  .entry-image img{ 
+    width: 220px; 
+  }
+
+  .entry-content{ 
+    flex: none;
+    width: 100%;
+    max-width: 600px;
+    padding-right: 0;
+    text-align: center;
+  }
+
+  .eyebrow {
+    justify-content: center;
+  }
+
+  .hero-inner h1{ 
+    font-size: 36px; 
+  }
+}
+
+/*PHONE*/
+@media (max-width: 600px) {
+  .hero {
+    height: 500px;
+  }
+  
+  .hero-inner h1 {
+    font-size: 24px;
+    letter-spacing: 3px;
+  }
+
+  .entry {
+    padding: 20px 0;
+  }
+  
+  .entry-inner {
+    padding: 20px 10px;
+    gap: 20px;
+  }
+
+  .entry-image img {
+    width: 180px;
+  }
+
+  .entry-content {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-size: 18px;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .entry-content .description p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+  }
+
+  .specs h4 {
+    margin: 15px 0 8px 0;
+  }
+
+  .specs ul {
+    margin: 0 0 15px 15px;
+    text-align: left;
+  }
+
+  .specs ul li {
+    margin-bottom: 4px;
+  }
+}
